@@ -1,0 +1,21 @@
+PANDUAN PEMBARUAN AL HUSNA PRO – SWO, NOMOR TIM, DAN JURUS TAPAK SUCI
+
+1. Backup repository dan database sebelum deployment.
+2. Upload seluruh isi folder website versi ini ke repository GitHub.
+3. Setelah deployment, buka Supabase Dashboard > SQL Editor.
+4. Jalankan migration_swo_jurus_tim.sql SATU KALI. File ini dijalankan setelah migration_pendaftaran_admin.sql.
+5. Buka Portal Admin > Kelola Kejuaraan > Edit kejuaraan.
+6. Isi SWO Tim 1 dan SWO Tim 2 dan seterusnya sesuai keputusan panitia.
+7. Untuk peraturan Tapak Suci, isi tepat delapan nama model jurus, satu nama per baris. Nilai awal Jurus 1 sampai Jurus 8 hanya placeholder dan perlu diganti dengan nama resmi yang digunakan panitia.
+8. Simpan kejuaraan.
+9. Uji pendaftaran: pilih nomor tim, isi nama tim bila perlu, pilih nomor pertandingan. Jika memilih Jurus, pilih model jurus dan 1, 3, atau 5 pesilat.
+10. Uji rincian tagihan. SWO Tim 1 memakai tarif pertama; Tim 2 dan seterusnya memakai tarif lanjutan. SWO tidak ditagihkan ulang untuk nomor tim yang sudah pernah menyelesaikan pembayaran pada kejuaraan yang sama.
+11. Uji unggah bukti pembayaran dan verifikasi admin.
+
+Catatan: Nominal SWO tidak ditetapkan oleh aplikasi. Admin harus memasukkan nominal sesuai keputusan organisasi/panitia pada masing-masing kejuaraan.
+
+PEMBARUAN PORTAL ADMIN — PEMISAHAN DATA PER KEJUARAAN
+- Pada menu Data seluruh pendaftar, admin wajib memilih satu kejuaraan terlebih dahulu.
+- Ringkasan kontingen, peserta, pembayaran, dan detail kontingen hanya menampilkan data dari kejuaraan yang dipilih.
+- Tampilan gabungan Semua kejuaraan dihilangkan agar data antar-kejuaraan tidak tercampur.
+- Pembaruan ini hanya mengubah frontend app.js. Tidak memerlukan migration SQL tambahan.

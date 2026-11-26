@@ -1,0 +1,21 @@
+PERBAIKAN FORM TAMBAH KEJUARAAN - AL HUSNA PRO
+
+Perbaikan:
+- Kolom biaya pendaftaran menerima angka dengan atau tanpa titik pemisah ribuan.
+- Contoh 250.000 akan disimpan sebagai angka 250000 (Rp250.000).
+- Saat form dibuka kembali, nilai biaya ditampilkan dengan pemisah ribuan.
+- Konfigurasi Supabase dan file fitur lainnya dipertahankan.
+
+CARA MEMASANG:
+1. Simpan salinan repository lama sebagai cadangan.
+2. Ekstrak ZIP ini.
+3. Unggah/replace isi folder Website-Al-Husna-Pro-main ke repository GitHub yang terhubung ke Cloudflare Pages.
+4. Tunggu deployment Cloudflare Pages selesai, lalu refresh website. Jika masih menampilkan versi lama, coba tab samaran.
+
+PENTING - SUPABASE:
+- File migration_kejuaraan.sql disertakan.
+- Jika migrasi ini BELUM pernah dijalankan pada proyek Supabase, buka Supabase Dashboard > SQL Editor, tempel isi migration_kejuaraan.sql, lalu Run.
+- Jangan menjalankan ulang schema.sql untuk database yang sudah berjalan.
+- Jangan mengubah config.js; konfigurasi proyek yang sudah ada dipertahankan.
+
+Catatan: Perbaikan ini mengatasi error validasi biaya pada screenshot. Keberhasilan simpan penuh tetap bergantung pada migrasi database, akun admin, dan kebijakan akses Supabase.

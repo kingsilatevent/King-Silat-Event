@@ -1,0 +1,49 @@
+PEMBARUAN TAMPILAN AL HUSNA PRO + LOGIN GOOGLE
+================================================
+
+ISI PEMBARUAN
+- Dialog login dibuat lebih modern, ringkas, gelap, dan responsif untuk HP.
+- Menambahkan tombol "Masuk dengan Google" pada mode login.
+- Login email/kata sandi dan pendaftaran akun biasa tetap tersedia.
+- Menambahkan animasi halus pada dialog login, kartu fitur, dan visual TV skor.
+- Tetap mempertahankan struktur halaman, router, data, dan fitur kejuaraan yang sudah ada.
+- Tidak ada perubahan skema database dan tidak ada SQL migration baru.
+
+PENTING: AKTIVASI GOOGLE OAUTH DI SUPABASE
+Tombol Google sudah ada di kode, tetapi Google OAuth harus diaktifkan di dashboard Supabase dan Google Cloud sebelum bisa digunakan.
+
+A. GOOGLE CLOUD
+1. Buka Google Cloud Console: https://console.cloud.google.com/
+2. Pilih atau buat project.
+3. Buka Google Auth Platform / APIs & Services > Credentials.
+4. Buat OAuth Client ID dengan tipe Web application.
+5. Authorized JavaScript origins:
+   https://alhusnapro.com
+6. Authorized redirect URI:
+   https://sliyeyadhpsdrclegecb.supabase.co/auth/v1/callback
+7. Simpan Client ID dan Client Secret. Jangan masukkan Client Secret ke file website atau GitHub.
+
+B. SUPABASE
+1. Buka project Supabase AL HUSNA PRO.
+2. Authentication > Sign In / Providers > Google.
+3. Aktifkan Google provider.
+4. Masukkan Client ID dan Client Secret dari Google Cloud.
+5. Simpan perubahan.
+6. Buka Authentication > URL Configuration.
+7. Site URL: https://alhusnapro.com
+8. Tambahkan Redirect URL:
+   https://alhusnapro.com/portal
+   https://www.alhusnapro.com/portal (hanya jika domain www memang digunakan)
+9. Simpan.
+
+C. DEPLOY
+1. Ekstrak ZIP.
+2. Ganti file website di GitHub dengan seluruh isi folder Website-Al-Husna-Pro-main.
+3. Tunggu deployment Cloudflare Pages berhasil.
+4. Tidak perlu menjalankan schema.sql atau migration SQL apa pun untuk pembaruan ini.
+
+CATATAN AKUN GOOGLE
+- Login Google memakai Supabase Auth.
+- Akun Google baru akan dibuat sebagai akun kontingen sesuai trigger profil yang sudah ada di database.
+- Nama kontingen, pengelola, nomor HP, dan kejuaraan mungkin perlu dilengkapi dari halaman Profil Kontingen sebelum mendaftar.
+- Akun admin yang sudah ada tidak otomatis berubah menjadi admin hanya karena login Google. Hak admin tetap mengikuti role pada tabel profiles.

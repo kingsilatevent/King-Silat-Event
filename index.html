@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>
+/* Alamat dasar situs. GitHub Pages proyek (user.github.io/NamaRepo/) memakai awalan /NamaRepo/; domain sendiri memakai /. */
+(function(){
+  var R=['kejuaraan','layanan','tentang','masuk','portal'],seg=location.pathname.split('/').filter(Boolean),base='/';
+  if(/\.github\.io$/i.test(location.hostname)&&seg.length&&R.indexOf(seg[0])<0&&!/\.(html?|js|css)$/i.test(seg[0]))base='/'+seg[0]+'/';
+  window.ALP_BASE=base;
+  document.write('<base href="'+base+'">');
+  window.alpHref=function(p){return base.replace(/\/$/,'')+(p&&p.charAt(0)==='/'?p:'/'+(p||''))};
+  try{var r=sessionStorage.getItem('alp_redirect');if(r){sessionStorage.removeItem('alp_redirect');history.replaceState(null,'',r)}}catch(e){}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071A2F">
+<title>KING SILAT EVENT – Informasi Kejuaraan & Pendaftaran Pencak Silat</title>
+<meta name="description" content="Temukan informasi kejuaraan pencak silat, jadwal, juknis, dan pendaftaran atlet online. Kenali layanan serta sewa Digital Scoring KING SILAT EVENT.">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KING SILAT EVENT">
+<meta property="og:title" content="KING SILAT EVENT – Informasi Kejuaraan & Pendaftaran Pencak Silat">
+<meta property="og:description" content="Informasi kejuaraan pencak silat, pendaftaran atlet online, layanan event organizer, dan sewa Digital Scoring KING SILAT EVENT.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KING SILAT EVENT – Informasi Kejuaraan & Pendaftaran Pencak Silat">
+<meta name="twitter:description" content="Informasi kejuaraan pencak silat, pendaftaran atlet online, layanan event organizer, dan sewa Digital Scoring KING SILAT EVENT.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "KING SILAT EVENT",
+  "logo": "favicon.svg",
+  "description": "Portal informasi kejuaraan pencak silat, pendaftaran atlet online, layanan event organizer, dan penyewaan Digital Scoring."
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --bk:#071525;--ink:#0a1d31;--ink2:#102940;--ink3:#16344d;
+  --edge:rgba(255,255,255,.10);--edge2:rgba(255,255,255,.18);
+  --gold:#00c2a8;--gold2:#72f0dc;--yellow:#ff9b54;--blue:#3b82f6;--blue-dk:#1e3a8a;--red-dk:#a8324a;
+  --ivory:#eef7fb;--ivory2:#c3d6e2;--mute:#94a3b8;--ok:#34d399;--bad:#ff8585;
+  --fd:"Oswald","Bahnschrift","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
+  --ft:"Inter","Segoe UI",system-ui,sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,monospace;
+  --gold-grad:linear-gradient(135deg,#72f0dc 0%,#00c2a8 55%,#008f9a 100%);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:#0a1d31}
+section[id]{scroll-margin-top:84px}
+body{margin:0;min-height:100vh;color:var(--ivory);font:400 16px/1.65 var(--ft);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(900px 480px at 85% -5%,rgba(0,194,168,.10),transparent 70%),linear-gradient(180deg,#17334b 0%,#0b2036 38%,#000 100%) fixed}
+h1,h2,h3{font-family:var(--fd);font-weight:600;line-height:1.08;margin:0;letter-spacing:.3px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* ===== Header (garis emas seperti header papan skor) ===== */
+header{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.92);backdrop-filter:blur(12px);border-bottom:2px solid var(--gold)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px var(--fd);letter-spacing:1.5px}
+.brand img{height:44px;width:auto}
+.brand span{color:var(--gold2)}
+nav{display:flex;align-items:center;gap:4px}
+nav a{padding:8px 13px;border-radius:9px;color:var(--ivory2);text-decoration:none;font:600 13px var(--ft);letter-spacing:.9px;text-transform:uppercase}
+nav a:hover{background:var(--ink3);color:#fff}
+
+/* ===== Tombol ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:12px 24px;font:700 15px var(--ft);letter-spacing:.4px;
+  background:var(--gold-grad);color:#062b32;cursor:pointer;text-decoration:none;box-shadow:0 0 0 1px rgba(251,191,36,.5),0 6px 22px rgba(0,194,168,.22);transition:transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{filter:brightness(1.07);box-shadow:0 0 0 1px rgba(251,191,36,.8),0 8px 30px rgba(0,194,168,.38)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#0a1d31;color:var(--ivory);box-shadow:none;border:1px solid var(--edge2)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 1px rgba(0,194,168,.4)}
+.btn.sm{padding:8px 16px;font-size:13px}
+.btn[disabled]{background:#0a1d31;color:var(--mute);border:1px solid var(--edge);box-shadow:none;cursor:not-allowed;filter:none}
+
+/* ===== Hero ===== */
+.hero{padding:70px 0 84px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.12fr;gap:48px;align-items:center}
+.eyebrow{color:var(--gold2);font:700 12px var(--fm);letter-spacing:2px;text-transform:uppercase;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p.sub{color:var(--ivory2);max-width:52ch;margin:20px 0 30px;font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.chips-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.pill{font:600 12px var(--ft);letter-spacing:.8px;text-transform:uppercase;color:var(--ivory2);border:1px solid var(--edge2);background:#0a1d31;border-radius:99px;padding:6px 14px}
+.pill b{color:var(--gold2);font-weight:700}
+
+/* Papan skor tiruan (mirip TV Score Mode 3) */
+.tv{container-type:inline-size;background:linear-gradient(180deg,#17334b,#0b2036 38%,#000);border:1px solid var(--edge2);border-radius:18px;padding:2.2cqw;box-shadow:0 40px 90px #000c,0 0 0 1px rgba(0,194,168,.25);position:relative}
+.tv::after{content:"";position:absolute;inset:-1px;border-radius:18px;pointer-events:none;box-shadow:0 0 70px rgba(0,194,168,.12)}
+.tv-in{display:grid;gap:1.6cqw}
+.tv-hd{display:flex;justify-content:space-between;align-items:center;background:#0a1d31;border-bottom:.35cqw solid var(--gold);padding:1.2cqw 1.6cqw;border-radius:1.2cqw 1.2cqw 0 0;font:700 1.9cqw var(--ft);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tv-hd b{color:#fff}.tv-hd em{font:600 2.6cqw var(--fd);font-style:normal;letter-spacing:.06em;color:var(--gold2)}
+.tv-names{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:1.4cqw;align-items:stretch}
+.nm{background:#0a1d31;border:1px solid var(--edge);border-radius:1.4cqw;padding:1.4cqw 1.8cqw;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.nm.y{border-left:1.6cqw solid var(--yellow)}.nm.b{border-right:1.6cqw solid var(--blue);text-align:right}
+.nm b{font:600 2.9cqw/1.05 var(--fd);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small{color:var(--mute);font:600 1.6cqw var(--ft);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{background:#0a1d31;border:.3cqw solid var(--gold);border-radius:1.4cqw;text-align:center;padding:.8cqw 0}
+.tm small{display:block;color:var(--mute);font:700 1.5cqw var(--ft);letter-spacing:.2em}
+.tm b{font:800 6.4cqw/1 var(--fm);color:#fff;letter-spacing:.04em;text-shadow:0 0 1.6cqw rgba(255,255,255,.2)}
+.tv-main{display:grid;grid-template-columns:.62fr 1.4fr .5fr 1.4fr .62fr;gap:1.2cqw;align-items:stretch;min-height:25cqw}
+.pen{background:#0a1d31;border:1px solid var(--edge);border-radius:1.4cqw;padding:1cqw;display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;align-content:stretch}
+.pen i{font:700 1.5cqw var(--fm);font-style:normal;color:#8ba7b8;border:1px solid var(--edge);border-radius:.9cqw;display:grid;place-items:center;background:#0a1d31}
+.pen i.on{color:#fff;border:.25cqw solid var(--gold);box-shadow:0 0 1.4cqw rgba(0,194,168,.6)}
+.pen.bl i.on{border-color:var(--blue);box-shadow:0 0 1.4cqw rgba(59,130,246,.7)}
+.sc{border-radius:1.6cqw;display:grid;place-items:center;font:800 15cqw/1 var(--fm);position:relative;overflow:hidden}
+.sc.y{background:linear-gradient(180deg,#fde047,#facc15 45%,#d97706);color:#05060f;border:.4cqw solid var(--yellow);box-shadow:0 0 5cqw rgba(250,204,21,.38)}
+.sc.b{background:linear-gradient(180deg,#1e40af,#1e3a8a 50%,#10215c);color:#fff;border:.4cqw solid var(--blue)}
+.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.28));pointer-events:none}
+.sc span{position:relative;z-index:1}
+.mid{display:grid;grid-template-rows:auto 1fr;gap:1cqw}
+.gap{background:#0a1d31;border:.3cqw solid var(--gold);border-radius:1.4cqw;text-align:center;padding:1cqw .4cqw;font:800 4.2cqw/1 var(--fm);color:#fff}
+.gap small{display:block;font:700 1.15cqw var(--ft);letter-spacing:.14em;color:var(--mute);margin-top:.5cqw}
+.rd{background:#0a1d31;border:.3cqw solid var(--gold);border-radius:1.4cqw;display:grid;gap:.8cqw;padding:1cqw .8cqw}
+.rd i{font:800 2.8cqw var(--fd);font-style:normal;display:grid;place-items:center;color:#8ba7b8;border:1px solid var(--edge);border-radius:.8cqw}
+.rd i.on{background:linear-gradient(180deg,#9af5e7,#00a991);color:#062b32;border-color:#72f0dc;box-shadow:0 0 1.6cqw rgba(251,191,36,.65)}
+.tv-note{margin:14px 0 0;text-align:center;font:600 11px var(--fm);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+
+/* ===== Seksi ===== */
+section{padding:84px 0}
+section h2{font-size:clamp(30px,4.2vw,46px);text-transform:uppercase;margin-bottom:12px}
+section h2 em{font-style:normal;color:var(--gold2)}
+.lead{color:var(--ivory2);max-width:62ch;margin:0 0 38px;font-size:17px}
+.alt{background:linear-gradient(180deg,#0b2036,#000);border-block:1px solid var(--edge)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{background:#0a1d31;border:1px solid var(--edge);border-radius:16px;padding:24px;position:relative;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.f:hover{border-color:rgba(0,194,168,.55);transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.6),0 0 0 1px rgba(0,194,168,.25)}
+.f::before{content:attr(data-n);position:absolute;right:16px;top:8px;font:700 46px var(--fd);color:rgba(255,255,255,.05)}
+.f i{display:block;width:38px;height:4px;border-radius:2px;background:var(--gold-grad);margin-bottom:16px}
+.f h3{font-size:21px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.f p{margin:0;color:var(--mute);font-size:15px}
+
+/* Galeri TV */
+.seg-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.seg{border:1px solid var(--edge2);background:#0a1d31;color:var(--ivory2);border-radius:99px;padding:8px 18px;font:600 13px var(--ft);letter-spacing:.5px;cursor:pointer;transition:.2s}
+.seg:hover{border-color:var(--gold);color:var(--gold2)}
+.seg[aria-pressed="true"]{background:var(--gold-grad);color:#062b32;border-color:#72f0dc;box-shadow:0 0 20px rgba(0,194,168,.3)}
+.shot{display:grid;grid-template-columns:1.8fr 1fr;gap:24px;align-items:start}
+.shot figure{margin:0;background:#0a1d31;border:1px solid var(--edge2);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px #000c,0 0 0 1px rgba(0,194,168,.2)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0a1d31}
+.shot figcaption{padding:12px 16px;border-top:2px solid var(--gold);font:600 12px var(--fm);letter-spacing:1px;color:var(--mute);text-transform:uppercase}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.points li{background:#0a1d31;border:1px solid var(--edge);border-radius:14px;padding:16px 18px 16px 20px;border-left:4px solid var(--gold)}
+.points li:nth-child(2){border-left-color:var(--yellow)}.points li:nth-child(3){border-left-color:var(--blue)}
+.points b{display:block;font:600 18px var(--fd);text-transform:uppercase;margin-bottom:2px;letter-spacing:.4px}
+.points span{color:var(--mute);font-size:14px}
+
+/* Kejuaraan */
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{border:1px solid var(--edge2);background:#0a1d31;color:var(--ivory2);border-radius:99px;padding:8px 18px;font:600 13px var(--ft);letter-spacing:.4px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--gold);color:var(--gold2)}
+.chip[aria-pressed="true"]{background:var(--gold-grad);color:#062b32;border-color:#72f0dc;box-shadow:0 0 18px rgba(0,194,168,.28)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:#0a1d31;border:1px solid var(--edge);border-top:3px solid var(--gold);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:9px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0,.65),0 0 0 1px rgba(0,194,168,.28)}
+.card h3{font-size:23px;text-transform:uppercase;letter-spacing:.4px}
+.card p{margin:0;color:var(--ivory2);font-size:14.5px}
+.meta{color:var(--mute)!important;font-size:13.5px!important;margin:0}
+.meta a,.file-link{color:var(--gold2)}
+.st{align-self:flex-start;font:700 11px var(--fm);letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:99px;border:1px solid}
+.st.buka{color:var(--ok);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08);box-shadow:0 0 14px rgba(52,211,153,.15)}
+.st.segera{color:var(--gold2);border-color:rgba(0,194,168,.55);background:rgba(0,194,168,.09)}
+.st.tutup{color:var(--mute);border-color:var(--edge2)}
+.card .btn{margin-top:auto}
+
+/* Cara daftar */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:#0a1d31;border:1px solid var(--edge);border-radius:16px;padding:22px;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:#0a1d31;border:.18rem solid var(--gold);color:var(--gold2);font:700 22px var(--fd);margin-bottom:14px;box-shadow:0 0 18px rgba(0,194,168,.35)}
+.steps b{display:block;font:600 20px var(--fd);text-transform:uppercase;margin-bottom:5px}
+.steps span{color:var(--mute);font-size:15px}
+
+/* Kontak */
+.contact{text-align:center;background:radial-gradient(700px 320px at 50% 0%,rgba(0,194,168,.14),transparent 70%),linear-gradient(180deg,#0b2036,#000);border-top:2px solid var(--gold)}
+.contact img{height:96px;margin-bottom:12px}
+.contact p{color:var(--ivory2);margin:14px auto 28px;max-width:54ch}
+footer{padding:24px 0;text-align:center;font-size:13px;color:var(--mute);border-top:1px solid var(--edge);background:#0a1d31}
+
+/* ===== Portal ===== */
+.portal-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.portal-head h2{font-size:clamp(30px,5vw,46px)}
+.portal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.portal-tabs .chip[aria-pressed=true]{background:#0a1d31;border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 1px rgba(0,194,168,.4),0 0 18px rgba(0,194,168,.22)}
+.panel{background:#0a1d31;border:1px solid var(--edge);border-radius:16px;padding:22px;margin:14px 0}
+.panel h3{margin-bottom:14px;text-transform:uppercase}
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{font-weight:500;font-size:13px;color:var(--ivory2)}
+.panel label,dialog label{display:block;margin:10px 0}
+input,select,textarea{font:inherit}
+.panel input,.panel select,.panel textarea,dialog input,dialog select,dialog textarea{display:block;width:100%;margin-top:6px;padding:11px 13px;border-radius:10px;border:1px solid var(--edge2);background:#0a1d31;color:var(--ivory)}
+.panel input:focus,.panel select:focus,.panel textarea:focus,dialog input:focus,dialog select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(0,194,168,.22)}
+.table-wrap{overflow:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}
+.data-table th{font:700 11px var(--fm);letter-spacing:1px;text-transform:uppercase;color:var(--gold2);background:#102940}
+.data-table th,.data-table td{padding:12px;border-bottom:1px solid var(--edge);text-align:left;vertical-align:top}
+.data-table tbody tr:hover{background:rgba(0,194,168,.05)}
+.small-btn{border:1px solid var(--edge2);background:#0a1d31;color:var(--ivory);border-radius:8px;padding:7px 11px;cursor:pointer;margin:2px;font:600 12px var(--ft);transition:.2s}
+.small-btn:hover{border-color:var(--gold);color:var(--gold2)}
+.small-btn.danger{color:var(--bad)}.small-btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.msg{min-height:20px;color:var(--ivory2);font-size:13px;margin:0}
+.msg.error,.msg.err{color:var(--bad)}.msg.success,.msg.ok{color:var(--ok)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.stat{font:700 30px var(--fd);color:var(--gold2)}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px 12px;margin:10px 0}
+.check-option{display:flex!important;align-items:center;gap:8px;font-size:13px!important;margin:4px 0!important}
+.check-option input{width:auto!important;margin:0!important;accent-color:var(--gold)}
+
+/* ===== Dialog ===== */
+dialog{border:1px solid var(--edge2);border-top:3px solid var(--gold);border-radius:18px;padding:0;width:min(720px,94vw);max-height:92vh;overflow-y:auto;background:linear-gradient(180deg,#102940,#000);color:var(--ivory);box-shadow:0 40px 100px #000}
+/* Login modern ala platform kejuaraan: ringkas, fokus, ramah layar HP */
+#authDialog{width:min(430px,calc(100vw - 28px));border:1px solid rgba(255,255,255,.82);border-top:2px solid var(--gold);border-radius:20px;background:linear-gradient(155deg,#16344d 0%,#0b0b0d 58%,#071525 100%);box-shadow:0 28px 90px rgba(0,0,0,.82),0 0 0 1px rgba(0,194,168,.08);animation:auth-pop .32s cubic-bezier(.2,.8,.2,1) both}
+#authDialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
+#authDialog form{padding:30px 27px 25px;gap:13px}
+#authDialog .eyebrow{font-size:10px;letter-spacing:2.2px;margin:0 0 2px}
+#authDialog h3{font-size:clamp(30px,8vw,38px);letter-spacing:.3px}
+#authDialog label{display:grid;gap:6px;color:#e5e7eb;font-size:12px;font-weight:600}
+#authDialog input,#authDialog select{width:100%;min-height:46px;border:1px solid #2a4961;border-radius:11px;background:#18354c;color:#fff;padding:11px 13px;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+#authDialog input:focus,#authDialog select:focus{border-color:var(--gold);background:#191919;box-shadow:0 0 0 3px rgba(0,194,168,.14)}
+#authDialog #authSubmit{width:100%;min-height:48px;margin-top:3px;border-radius:12px;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+.google-auth{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:47px;padding:10px 14px;border:1px solid rgba(255,255,255,.82);border-radius:11px;background:#102940;color:#fff;font:600 13px var(--ft);cursor:pointer;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.google-auth:hover{background:#1d1d20;border-color:var(--gold2);box-shadow:0 8px 24px rgba(0,0,0,.28);transform:translateY(-1px)}
+.google-auth:disabled{opacity:.55;cursor:wait;transform:none}
+.google-mark{width:19px;height:19px;flex:0 0 19px}
+.auth-divider{display:flex;align-items:center;gap:12px;color:#858585;font:700 9px var(--fm);letter-spacing:2px;margin:1px 0}
+.auth-divider::before,.auth-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#2a4961)}
+.auth-divider::after{transform:scaleX(-1)}
+#authDialog .auth-switch{text-align:center;margin:5px 0 0;font-size:12px}
+#authDialog .text-button{text-decoration:none}
+#authDialog .text-button:hover{color:#fff}
+@keyframes auth-pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+/* Gerak mikro pada kartu dan visual hero */
+.card,.f,.shot figure{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.card:hover,.f:hover{transform:translateY(-5px);border-color:rgba(247,213,122,.48);box-shadow:0 18px 45px rgba(0,0,0,.34),0 0 24px rgba(0,194,168,.07)}
+.tv{animation:tv-float 6s ease-in-out infinite;transform-origin:center}
+@keyframes tv-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){#authDialog,.tv{animation:none!important}.card,.f,.shot figure,.google-auth{transition:none!important}.card:hover,.f:hover,.google-auth:hover{transform:none!important}}
+dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
+dialog form{padding:26px;display:grid;gap:12px;position:relative}
+dialog h3{font-size:26px;text-transform:uppercase}
+.dialog-close{position:absolute;top:12px;right:14px;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:10px;background:#0a1d31;color:var(--ivory);font-size:24px;line-height:1;cursor:pointer;opacity:.85;z-index:2}
+.dialog-close:hover{opacity:1;color:var(--gold2);border-color:var(--gold)}
+.dialog-close:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.auth-switch{font-size:13px;color:var(--mute);margin-top:14px}
+.text-button{border:0;background:none;color:var(--gold2);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Animasi masuk (lembut) ===== */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero{padding:44px 0 56px}
+  .hero .wrap,.grid,.steps,.shot{grid-template-columns:1fr}
+  .grid{gap:12px}.steps{gap:12px}
+  header .wrap{height:auto;min-height:66px;align-items:flex-start;flex-direction:column;padding-top:9px;padding-bottom:9px;gap:5px}
+  header nav{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  header nav a{display:inline-flex;align-items:center;white-space:nowrap;flex:0 0 auto;padding:7px 9px;font-size:12px}
+  header nav .btn{flex:0 0 auto;padding:8px 12px;font-size:12px;white-space:nowrap}
+  section{padding:58px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.f,.card,.btn{transition:none}}
+/* ===== Flyer publik & pendaftaran multi-peserta ===== */
+.flyer-thumb{display:block;width:100%;padding:0;border:1px solid var(--edge2);border-radius:10px;background:#0a1d31;cursor:zoom-in;overflow:hidden}.flyer-thumb img{display:block;width:100%;max-height:420px;object-fit:contain;background:#0a1d31}.flyer-pdf{display:block;padding:14px;border:1px dashed var(--edge2);border-radius:10px;text-align:center;color:var(--gold2);text-decoration:none;font-weight:600}
+dialog.wide{width:min(1000px,96vw)}.reg-entry{border:1px solid var(--edge2);border-top:3px solid var(--gold);border-radius:14px;padding:14px;margin:0 0 14px;background:#102940;min-width:0}.reg-entry-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.reg-member{border-top:1px dashed var(--edge2);margin-top:10px;padding-top:6px}.reg-member-t{font-size:13px;color:var(--gold2)}.reg-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 8px}.reg-hint{color:var(--ok);min-height:1em}
+#flyerDialog{width:min(900px,96vw)}#flyerDialog .fly-body{padding:18px;display:grid;gap:10px;justify-items:center}#flyerDialog img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px}
+
+/* ===== Halaman multi-alamat: beranda, daftar, detail kejuaraan ===== */
+nav a[aria-current="page"]{background:var(--ink3);color:var(--gold2)}
+@media(max-width:720px){header nav a[data-route="home"]{display:none}header nav a{padding:7px 6px;letter-spacing:.3px;font-size:11.5px}header nav #accountBtn{position:sticky;right:0;margin-left:auto;padding:8px 10px;box-shadow:-12px 0 10px -4px #000}}
+@media(max-width:440px){header nav a[data-route="tentang"]{display:none}}
+.foot-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:0 0 10px}.foot-links a{color:var(--ivory2);text-decoration:none;font:600 12px var(--ft);letter-spacing:.8px;text-transform:uppercase}.foot-links a:hover{color:var(--gold2)}
+.more{margin:22px 0 0;text-align:center}
+.card h3 a.clink{color:inherit;text-decoration:none}.card h3 a.clink:hover{color:var(--gold2)}
+.card-act{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:6px}.card-act .btn{margin-top:0;text-align:center;padding-left:10px;padding-right:10px}
+.crumb{margin:0 0 16px}.crumb a{color:var(--ivory2);text-decoration:none;font:600 13px var(--ft)}.crumb a:hover{color:var(--gold2)}
+.detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.d-flyer .flyer-thumb{width:100%;display:block;border:1px solid var(--edge2);border-radius:14px;overflow:hidden;background:#0a1d31;padding:0;cursor:zoom-in}
+.d-flyer .flyer-thumb img{width:100%;height:auto;display:block}
+.d-noflyer{border:1px dashed var(--edge2);border-radius:14px;padding:60px 16px;text-align:center;color:var(--mute);font-size:14px}
+.d-main{display:grid;gap:14px;align-content:start}
+.d-title{font-size:clamp(28px,4vw,44px);text-transform:uppercase}
+.d-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0}
+.d-facts div{background:#0a1d31;border:1px solid var(--edge);border-top:2px solid var(--gold);border-radius:12px;padding:12px 14px}
+.d-facts dt{font:700 11px var(--fm);letter-spacing:1px;text-transform:uppercase;color:var(--mute)}.d-facts dd{margin:4px 0 0;font-weight:600}
+.d-desc{margin:0;color:var(--ivory2);line-height:1.6;white-space:pre-line}
+.d-cta{display:flex;gap:10px;flex-wrap:wrap}
+.d-cat{margin-top:30px;display:grid;gap:12px}.d-cat h3{font-size:20px;text-transform:uppercase}
+.d-chips{display:flex;flex-wrap:wrap;gap:8px}.d-chips span{background:#0a1d31;border:1px solid var(--edge2);border-radius:99px;padding:6px 13px;font-size:13px;color:var(--ivory)}
+.d-wrap{overflow-x:auto}.d-tbl{border-collapse:collapse;min-width:260px}.d-tbl th,.d-tbl td{border-bottom:1px solid var(--edge);padding:8px 14px;text-align:left;font-size:14px}.d-tbl th{color:var(--mute);font:700 11px var(--fm);letter-spacing:1px;text-transform:uppercase}
+@media(max-width:820px){.detail{grid-template-columns:1fr}}
+
+/* Rincian kontingen untuk pemeriksaan admin */
+.detail-dialog{width:min(960px,94vw);max-width:960px;max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel);color:var(--ink)}
+.detail-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.detail-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-22px;background:var(--panel);padding:8px 0 14px;z-index:2;border-bottom:1px solid var(--line)}
+.detail-profile,.detail-athlete{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:rgba(255,255,255,.025)}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:12px}
+.detail-grid div{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.detail-grid small{color:var(--mute);font-size:12px}.detail-grid b{font-size:14px}
+.detail-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.detail-files{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+@media(max-width:600px){.detail-dialog{padding:15px;width:96vw}.detail-dialog-head{top:-15px}.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/" data-link>KING SILAT <span>EVENT</span></a>
+  <nav><a href="/" data-link data-route="home">Beranda</a><a href="/kejuaraan" data-link data-route="kejuaraan" class="keep">Kejuaraan</a><a href="/layanan" data-link data-route="layanan">Layanan</a><a href="/tentang" data-link data-route="tentang">Tentang</a><button class="btn sm" id="accountBtn" type="button">Masuk / Daftar</button></nav>
+</div></header>
+
+<main id="top">
+<div class="hero public-section" data-pages="home"><div class="wrap">
+  <div class="rv">
+    <p class="eyebrow">Digital scoring · Event organizer</p>
+    <h1>Digital scoring &amp; pendaftaran <em>kejuaraan pencak silat</em></h1>
+    <p class="sub">KING SILAT EVENT mengelola atlet, bagan, jadwal, dan penilaian sesuai aturan IPSI. Atlet dan pelatih bisa mendaftar online ke kejuaraan yang memakai KING SILAT EVENT.</p>
+    <div class="cta"><a class="btn" href="/kejuaraan" data-link>Lihat kejuaraan</a><a class="btn ghost" href="/layanan" data-link>Pakai untuk kejuaraan saya</a></div>
+    <div class="chips-row"><span class="pill"><b>Tanding</b> &amp; Seni</span><span class="pill"><b>Banyak</b> gelanggang</span><span class="pill">Bagan <b>otomatis</b></span><span class="pill">TV skor <b>real-time</b></span></div>
+  </div>
+  <div class="rv">
+    <div class="tv" role="img" aria-label="Contoh tampilan TV score KING SILAT EVENT: nilai pesilat Kuning dan Biru, waktu, hukuman, dan ronde">
+      <div class="tv-in">
+        <div class="tv-hd"><span>Gelanggang <b>A</b> · Partai <b>24</b></span><em>KING SILAT EVENT</em><span>Kelas <b>C PA</b> · Fase <b>SF</b></span></div>
+        <div class="tv-names">
+          <div class="nm y"><b>Pesilat Kuning</b><small>Kontingen A</small></div>
+          <div class="tm"><small>WAKTU</small><b id="tvTimer">01:27</b></div>
+          <div class="nm b"><b>Pesilat Biru</b><small>Kontingen B</small></div>
+        </div>
+        <div class="tv-main">
+          <div class="pen"><i class="on">T1</i><i>T2</i><i>P1</i><i>P2</i></div>
+          <div class="sc y"><span id="tvY">35</span></div>
+          <div class="mid"><div class="gap"><span id="tvGap">7</span><small>SELISIH</small></div><div class="rd"><i>I</i><i class="on">II</i><i>III</i></div></div>
+          <div class="sc b"><span id="tvB">28</span></div>
+          <div class="pen bl"><i class="on">T1</i><i class="on">T2</i><i>P1</i><i>P2</i></div>
+        </div>
+      </div>
+    </div>
+    <p class="tv-note">Contoh tampilan TV skor · latar hitam, fokus ke nilai</p>
+  </div>
+</div></div>
+
+<section id="terbaru" class="public-section" data-pages="home"><div class="wrap">
+  <h2 class="rv">Kejuaraan <em>terbaru</em></h2>
+  <p class="lead rv">Cek jadwal dan batas pendaftaran, lalu daftarkan atlet Anda secara online.</p>
+  <div class="cards" data-cards="latest"></div>
+  <p class="more"><a class="btn ghost" href="/kejuaraan" data-link>Lihat semua kejuaraan</a></p>
+</div></section>
+
+<section id="fitur" class="public-section" data-pages="layanan"><div class="wrap">
+  <h2 class="rv">Satu aplikasi untuk <em>seluruh kejuaraan</em></h2>
+  <p class="lead rv">Dibuat untuk kebutuhan lapangan: banyak gelanggang, banyak atlet, dan keputusan dewan yang harus tepat.</p>
+  <div class="grid">
+    <div class="f rv" data-n="01"><i></i><h3>Penilaian sesuai aturan IPSI</h3><p>Binaan dan teguran direset saat ronde 2, peringatan tetap berlaku sampai ronde akhir.</p></div>
+    <div class="f rv" data-n="02"><i></i><h3>Rangkuman dewan</h3><p>Dewan melihat rekap semua ronde sebelum menetapkan pemenang di antara kedua sudut.</p></div>
+    <div class="f rv" data-n="03"><i></i><h3>Banyak gelanggang</h3><p>Data tiap gelanggang tersinkron dan tidak saling menimpa, jadwal tetap aman.</p></div>
+    <div class="f rv" data-n="04"><i></i><h3>TV skor &amp; timer</h3><p>Papan skor untuk layar besar, lengkap dengan gong awal dan akhir.</p></div>
+    <div class="f rv" data-n="05"><i></i><h3>Bagan dan jadwal otomatis</h3><p>Bagan pohon, acak kunci, dan atlet susulan tanpa merusak bagan yang sudah jadi.</p></div>
+    <div class="f rv" data-n="06"><i></i><h3>Tanding &amp; Seni</h3><p>Tunggal, ganda, regu, klasemen juara, impor Excel fleksibel, dan cetak jadwal.</p></div>
+  </div>
+</div></section>
+
+<section id="tampilan" class="alt public-section" data-pages="layanan"><div class="wrap">
+  <h2 class="rv">Tampilan TV skor yang <em>fokus ke nilai</em></h2>
+  <p class="lead rv">Latar hitam bergradasi dan semua indikator berlatar hitam, sehingga mata penonton langsung tertuju ke kolom nilai pesilat Kuning dan Biru.</p>
+  <div class="seg-row" role="group" aria-label="Pilih contoh tampilan">
+    <button class="seg" type="button" data-shot="normal" aria-pressed="true">Pertandingan berjalan</button>
+    <button class="seg" type="button" data-shot="biru" aria-pressed="false">Biru unggul</button>
+    <button class="seg" type="button" data-shot="mutlak" aria-pressed="false">Menang mutlak</button>
+  </div>
+  <div class="shot">
+    <figure><img id="shotImg" src="assets/tv-mode3-normal.webp" alt="Tampilan TV skor KING SILAT EVENT saat pertandingan berjalan" width="1280" height="720" loading="lazy"><figcaption id="shotCap">TV Score · Pertandingan berjalan</figcaption></figure>
+    <ul class="points">
+      <li><b>Hitam bergradasi</b><span>Header, nama, waktu, hukuman, dan ronde berlatar hitam agar tidak mengalihkan pandangan.</span></li>
+      <li><b>Kolom nilai berwarna</b><span>Hanya kolom Kuning dan Biru yang berwarna. Kolom yang tertinggal menjadi gelap dengan angka putih.</span></li>
+      <li><b>Menang mutlak jelas</b><span>Alarm berbunyi dan kolom berubah merah tua, tanpa tulisan yang menutupi layar.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="kejuaraan" class="public-section" data-pages="kejuaraan"><div class="wrap">
+  <h1 class="rv" style="font-size:clamp(30px,4.2vw,46px);text-transform:uppercase;margin-bottom:12px">Kejuaraan yang memakai <em style="font-style:normal;color:var(--gold2)">KING SILAT EVENT</em></h1>
+  <p class="lead rv">Pilih kejuaraan, lalu daftarkan atlet Anda secara online.</p>
+  <div class="tools" role="group" aria-label="Filter kejuaraan">
+    <button class="chip" data-f="semua" aria-pressed="true">Semua</button>
+    <button class="chip" data-f="buka" aria-pressed="false">Pendaftaran dibuka</button>
+    <button class="chip" data-f="segera" aria-pressed="false">Segera dibuka</button>
+    <button class="chip" data-f="tutup" aria-pressed="false">Selesai</button>
+  </div>
+  <div class="cards" id="cards" data-cards="all"></div>
+</div></section>
+
+<section id="alur" class="alt public-section" data-pages="home"><div class="wrap">
+  <h2 class="rv">Cara <em>mendaftar</em></h2>
+  <p class="lead rv">Empat langkah, cukup dari HP.</p>
+  <ol class="steps">
+    <li class="rv"><b>Pilih kejuaraan</b><span>Cari kejuaraan berstatus Pendaftaran dibuka.</span></li>
+    <li class="rv"><b>Isi formulir</b><span>Data atlet, perguruan, kategori, dan berat badan.</span></li>
+    <li class="rv"><b>Kirim</b><span>Data masuk ke panitia dan bisa dikonfirmasi lewat WhatsApp.</span></li>
+    <li class="rv"><b>Verifikasi</b><span>Panitia memeriksa data lalu memberi info pembayaran dan jadwal.</span></li>
+  </ol>
+</div></section>
+
+<section id="detail" class="public-section" data-pages="detail"><div class="wrap" id="detailBody"></div></section>
+
+<section id="tentang" class="alt public-section" data-pages="tentang"><div class="wrap">
+  <h1 class="rv" style="font-size:clamp(30px,4.2vw,46px);text-transform:uppercase;margin-bottom:12px">Tentang <em style="font-style:normal;color:var(--gold2)">KING SILAT EVENT</em></h1>
+  <p class="lead rv">Aplikasi digital scoring dan event organizer kejuaraan pencak silat: dari pendaftaran peserta, bagan, jadwal, sampai penilaian di gelanggang.</p>
+  <div class="grid">
+    <div class="f rv" data-n="01"><i></i><h3>Untuk panitia</h3><p>Kelola atlet, bagan, jadwal, gelanggang, dan penilaian sesuai aturan IPSI atau Tapak Suci dalam satu aplikasi.</p></div>
+    <div class="f rv" data-n="02"><i></i><h3>Untuk manajer tim</h3><p>Daftarkan atlet dari HP ke kejuaraan yang dibuka, unggah dokumen dan bukti pembayaran, lalu pantau verifikasinya.</p></div>
+    <div class="f rv" data-n="03"><i></i><h3>Untuk penonton</h3><p>Papan skor TV yang fokus ke nilai pesilat Kuning dan Biru, lengkap dengan waktu, hukuman, dan ronde.</p></div>
+  </div>
+</div></section>
+
+<section id="kontak" class="contact public-section" data-pages="home layanan tentang detail"><div class="wrap">
+  <img src="data:image/webp;base64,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" alt="">
+  <h2>Punya kejuaraan? Pakai <em>KING SILAT EVENT</em>.</h2>
+  <p>Kejuaraan Anda akan tampil di halaman ini dan peserta bisa mendaftar online. Hubungi kami untuk aktivasi.</p>
+  <a class="btn" id="contactBtn" href="#">Hubungi via WhatsApp</a>
+</div></section>
+</main>
+
+<section id="portal" class="alt" hidden><div class="wrap">
+  <div class="portal-head"><div><p class="eyebrow">KING SILAT EVENT · PORTAL</p><h2 id="portalTitle">Dashboard</h2><p id="portalIdentity" class="lead"></p></div><button class="btn ghost" id="logoutBtn">Keluar</button></div>
+  <nav class="portal-tabs" aria-label="Menu portal"><button class="chip" data-tab="athletes" aria-pressed="true">Data atlet</button><button class="chip" data-tab="registrations" aria-pressed="false">Pendaftaran</button><button class="chip" data-tab="profile" aria-pressed="false">Profil kontingen</button><button class="chip admin-only" data-tab="championships" aria-pressed="false" hidden>Kelola kejuaraan</button><button class="chip admin-only" data-tab="all-registrations" aria-pressed="false" hidden>Data pendaftar</button><button class="chip admin-only" data-tab="admins" aria-pressed="false" hidden>Administrator</button></nav>
+  <p id="portalNotice" class="msg" role="status"></p>
+  <div id="portalContent"></div>
+</div></section>
+<footer><nav class="foot-links" aria-label="Menu bawah"><a href="/" data-link>Beranda</a><a href="/kejuaraan" data-link>Kejuaraan</a><a href="/layanan" data-link>Layanan</a><a href="/tentang" data-link>Tentang</a></nav>© 2026 KING SILAT EVENT · Informasi Kejuaraan, Pendaftaran Online &amp; Sewa Digital Scoring<br><span style="display:inline-block;margin-top:9px;color:var(--mute);font-size:12px">Design by Ma'ruf Denhas Daulay, S.H.</span></footer>
+
+<dialog id="authDialog"><form id="authForm" autocomplete="off"><button type="button" class="dialog-close" id="authClose" aria-label="Tutup">×</button><p class="eyebrow">KING SILAT EVENT</p><h3 id="authTitle">Masuk ke akun</h3><div id="signupFields" hidden>
+<label>Nama kontingen / perguruan<input name="kontingen" autocomplete="organization"></label><label>Nama pengelola<input name="manager" autocomplete="name"></label><label>Nomor HP / WhatsApp<input name="phone" type="tel" autocomplete="tel"></label><label>Kejuaraan yang diikuti<select name="championship" id="signupChamp"><option value="">Memuat kejuaraan…</option></select></label></div>
+<button type="button" class="google-auth" id="googleSignIn"><svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.27 5.64c4.24-3.91 7.5-9.68 7.5-17.29z"/><path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.98-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.27-5.64c-2.02 1.35-4.6 2.15-8.63 2.15-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Masuk dengan Google</span></button><div class="auth-divider" id="authDivider">ATAU</div><label>Email<input id="authEmail" name="email" type="email" required autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="Masukkan alamat email"></label><label>Kata sandi<input name="password" type="password" required minlength="8" autocomplete="current-password"></label><p id="authMessage" class="msg" role="alert"></p><button class="btn" id="authSubmit" type="submit">Masuk</button><p class="auth-switch"><span id="authSwitchText">Belum punya akun?</span> <button type="button" class="text-button" id="authSwitch">Daftar kontingen</button></p></form></dialog>
+
+<dialog id="registrationDetailDialog" class="detail-dialog"><div class="detail-dialog-head"><h2>Rincian pendaftaran kontingen</h2><button type="button" class="dialog-close" id="registrationDetailClose" aria-label="Tutup">×</button></div><div id="registrationDetailBody"></div></dialog>
+<dialog id="dataDialog"><form id="dataForm"><button type="button" class="dialog-close" id="dataClose" aria-label="Tutup">×</button><h3 id="dataTitle">Tambah data</h3><div id="dataFields"></div><p id="dataMessage" class="msg" role="alert"></p><button class="btn" type="submit" id="dataSubmit">Simpan</button></form></dialog>
+
+<dialog id="flyerDialog"><div class="fly-body"><button type="button" class="dialog-close" id="flyerClose" aria-label="Tutup">×</button><h3 id="flyerTitle"></h3><img id="flyerImg" alt=""></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script src="config.js"></script><script src="app.js"></script><script src="router.js"></script>
+<script>
+/* Tampilan saja: animasi masuk, galeri TV, dan simulasi papan skor di hero. Tidak menyentuh data/Supabase. */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // animasi masuk lembut
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+  }else rv.forEach(function(el){el.classList.add('in')});
+  // galeri TV
+  var caps={normal:'TV Score · Pertandingan berjalan',biru:'TV Score · Biru unggul',mutlak:'TV Score · Menang mutlak (kolom merah tua)'};
+  var alts={normal:'Tampilan TV skor saat pertandingan berjalan',biru:'Tampilan TV skor saat pesilat Biru unggul',mutlak:'Tampilan TV skor saat menang mutlak, kolom nilai berubah merah tua'};
+  [].slice.call(document.querySelectorAll('.seg')).forEach(function(b){b.addEventListener('click',function(){
+    [].slice.call(document.querySelectorAll('.seg')).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    var k=b.getAttribute('data-shot'),img=document.getElementById('shotImg');
+    img.src='assets/tv-mode3-'+k+'.webp';img.alt=alts[k];document.getElementById('shotCap').textContent=caps[k];
+  })});
+  // simulasi papan skor di hero
+  var t=document.getElementById('tvTimer'),y=document.getElementById('tvY'),b=document.getElementById('tvB'),g=document.getElementById('tvGap');
+  if(!t||reduce)return;
+  var sec=87,sy=35,sb=28,tick=0;
+  setInterval(function(){
+    sec=sec<=0?119:sec-1;tick++;
+    if(sec===119){sy=35;sb=28}
+    if(tick%4===0){if((tick/4)%2)sy+=[1,2,3][tick%3];else sb+=[1,2][tick%2]}
+    t.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+    y.textContent=sy;b.textContent=sb;g.textContent=Math.abs(sy-sb);
+  },1000);
+})();
+</script>
+</body>
+</html>

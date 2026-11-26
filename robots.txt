@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /portal
+Disallow: /masuk
+
+Sitemap: https://alhusnapro.com/sitemap.xml
